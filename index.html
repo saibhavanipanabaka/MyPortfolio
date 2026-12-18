@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sai Bhavani Panabaka</title>
+<meta name="claude:search" content="Personal portfolio of a Python and generative AI software engineer. One scrolling page with an intro, work experience, four projects, skills, education and contact links. Clean teal and ink design with light and dark themes. Also called a developer resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: narrow left-aligned column, mono labels in a left rail on desktop, stacked on phones. */
+:root{
+  --bg:#f4f7f6; --surface:#ffffff; --ink:#13201f; --muted:#52615f; --line:#d5dedc;
+  --accent:#0b6b68; --accent-ink:#ffffff; --mark:#e9a23b;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1716; --surface:#152221; --ink:#e7efed; --muted:#9fb1ae; --line:#26403d;
+  --accent:#4fc3bd; --accent-ink:#06211f; --mark:#f0b45a; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0e1716; --surface:#152221; --ink:#e7efed; --muted:#9fb1ae; --line:#26403d;
+  --accent:#4fc3bd; --accent-ink:#06211f; --mark:#f0b45a; color-scheme:dark;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mark);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+header.bar{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.brand{font-family:var(--display);font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:18px;font-family:var(--mono);font-size:13px;overflow-x:auto}
+nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+nav a:hover{color:var(--accent)}
+
+/* hero */
+.hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+.tag{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.04em}
+.hero h1{font-size:clamp(40px,8vw,72px);font-weight:700;margin:14px 0 18px;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--mark) 45%,transparent) 62%)}
+.lead{font-size:clamp(18px,2.4vw,21px);max-width:62ch;color:var(--muted)}
+.lead strong{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+.btn:hover{transform:translateY(-1px)}
+.btn{transition:transform .15s}
+
+/* sections */
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px}
+.label{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding-top:6px}
+.row h2{font-size:30px;margin-bottom:20px}
+@media (max-width:720px){.row{grid-template-columns:1fr;gap:10px}}
+
+/* experience */
+.job{padding:0 0 28px 22px;border-left:2px solid var(--line);position:relative;margin-left:4px}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.job h3{font-size:21px}
+.job .meta{font-family:var(--mono);font-size:13px;color:var(--muted);margin:4px 0 10px}
+.job ul{margin:0;padding-left:18px}
+.job li{margin-bottom:6px}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:20px}
+.card .stack{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.card p{color:var(--muted);font-size:15.5px}
+.card .more{margin-top:auto;font-size:14.5px;font-weight:600}
+
+/* skills */
+.skills{display:grid;gap:18px}
+.skills h3{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:14.5px}
+
+/* education */
+.edu{display:grid;gap:14px}
+.edu div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:12px}
+.edu b{font-weight:600}
+.edu small{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.certs{margin:18px 0 0;padding-left:18px;color:var(--muted)}
+
+/* contact */
+.contact p{max-width:56ch;color:var(--muted);margin-bottom:18px}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+footer{padding:28px 0 40px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+/* ---- colour layer: five accents used across sections ---- */
+:root{--c1:#0b8a84;--c2:#6d4aff;--c3:#d93f4c;--c4:#b86e00;--c5:#2565c4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c1:#4fd1c5;--c2:#a18bff;--c3:#ff7a85;--c4:#ffc15a;--c5:#6aa8ff}}
+:root[data-theme="dark"]{--c1:#4fd1c5;--c2:#a18bff;--c3:#ff7a85;--c4:#ffc15a;--c5:#6aa8ff}
+
+body{background:
+  radial-gradient(900px 500px at 105% -5%,color-mix(in srgb,var(--c2) 14%,transparent),transparent 60%),
+  radial-gradient(800px 500px at -10% 25%,color-mix(in srgb,var(--c1) 14%,transparent),transparent 60%),
+  var(--bg);background-attachment:fixed}
+.brand::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:linear-gradient(135deg,var(--c2),var(--c3),var(--c4))}
+nav a:nth-child(1):hover{color:var(--c2)}nav a:nth-child(2):hover{color:var(--c3)}nav a:nth-child(3):hover{color:var(--c1)}nav a:nth-child(4):hover{color:var(--c4)}nav a:nth-child(5):hover{color:var(--c5)}
+
+.hero{background:linear-gradient(120deg,color-mix(in srgb,var(--c2) 12%,transparent),color-mix(in srgb,var(--c3) 10%,transparent) 55%,color-mix(in srgb,var(--c4) 14%,transparent))}
+.tag{color:var(--c2);font-weight:500}
+.hero h1 span{background:linear-gradient(90deg,var(--c2),var(--c3) 55%,var(--c4));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.btn{border-color:var(--c2)}
+.btn.primary{background:linear-gradient(90deg,var(--c2),var(--c3));color:#fff;border-color:transparent}
+.btn.ghost{color:var(--c2)}
+.btn.ghost:nth-of-type(2){color:var(--c5);border-color:var(--c5)}
+.btn.ghost:nth-of-type(3){color:var(--c1);border-color:var(--c1)}
+a{color:var(--c5)}
+
+section .label{display:flex;align-items:center;gap:10px}
+section .label::before{content:"";width:22px;height:6px;border-radius:3px;background:var(--sec,var(--c2))}
+#about{--sec:var(--c2)}#experience{--sec:var(--c3)}#projects{--sec:var(--c1)}#skills{--sec:var(--c4)}#education{--sec:var(--c5)}#contact{--sec:var(--c3)}
+section .label{color:var(--sec)}
+section h2{background:linear-gradient(90deg,var(--ink) 70%,var(--sec));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;display:inline-block}
+
+.job::before{background:var(--jc);border-color:var(--bg);box-shadow:0 0 0 4px color-mix(in srgb,var(--jc) 25%,transparent)}
+.job{border-left-color:color-mix(in srgb,var(--jc) 45%,var(--line))}
+.job:nth-of-type(1){--jc:var(--c3)}.job:nth-of-type(2){--jc:var(--c2)}.job:nth-of-type(3){--jc:var(--c1)}.job:nth-of-type(4){--jc:var(--c4)}
+.job .meta{color:var(--jc)}
+
+.card{border-top:6px solid var(--cc);background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 9%,var(--surface)),var(--surface) 55%)}
+.card .stack{color:var(--cc);font-weight:500}
+.card:nth-child(1){--cc:var(--c2)}.card:nth-child(2){--cc:var(--c3)}.card:nth-child(3){--cc:var(--c1)}.card:nth-child(4){--cc:var(--c4)}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px color-mix(in srgb,var(--cc) 22%,transparent)}
+.card{transition:transform .2s,box-shadow .2s}
+
+.skills>div h3{color:var(--gc)}
+.skills>div .chips span{background:color-mix(in srgb,var(--gc) 13%,var(--surface));border-color:color-mix(in srgb,var(--gc) 50%,var(--line))}
+.skills>div:nth-of-type(1){--gc:var(--c5)}.skills>div:nth-of-type(2){--gc:var(--c2)}.skills>div:nth-of-type(3){--gc:var(--c1)}.skills>div:nth-of-type(4){--gc:var(--c3)}.skills>div:nth-of-type(5){--gc:var(--c4)}
+
+.edu div:nth-child(1){border-bottom-color:var(--c5)}.edu div:nth-child(2){border-bottom-color:var(--c2)}.edu div:nth-child(3){border-bottom-color:var(--c3)}
+.edu small{color:var(--c5)}
+.certs li::marker{color:var(--c3)}
+#contact{background:linear-gradient(120deg,color-mix(in srgb,var(--c3) 10%,transparent),color-mix(in srgb,var(--c4) 12%,transparent))}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Sai Bhavani</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="tag">Associate Software Engineer · Python · Generative AI</div>
+      <h1>Sai Bhavani <span>Panabaka</span></h1>
+      <p class="lead">I build data and <strong>AI-driven software</strong> in Python: platforms that convert legacy ETL into PySpark, reconcile entity data across enterprise systems, and answer questions from documents using RAG.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap row">
+      <div class="label">About</div>
+      <div>
+        <h2>Computer science graduate, now shipping enterprise AI tools</h2>
+        <p>I joined Tarento Technologies as an intern in May 2026 and became a full-time Associate Software Engineer in November 2026. I hold a B.Tech in Computer Science and Engineering with a CGPA of 9.2. My work mixes Python, SQL, Databricks and Generative AI, and I like products where a person reviews and approves what the AI suggests.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap row">
+      <div class="label">Experience</div>
+      <div>
+        <h2>Where I've worked</h2>
+
+        <div class="job">
+          <h3>Associate Software Engineer · Tarento Technologies</h3>
+          <div class="meta">Nov 2026 – Present</div>
+          <ul>
+            <li>Building Semantic Bridge, a platform that resolves conflicting answers across enterprise systems where the same dealer, customer or vehicle has different IDs and names in each one.</li>
+            <li>Converted to a full-time role after completing my internship at Tarento.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <h3>Software Engineer Intern · Tarento Technologies</h3>
+          <div class="meta">May 2026 – Nov 2026</div>
+          <ul>
+            <li>Contributed to DataVolve, an AI platform that automatically converts legacy ETL workflows (SSIS, Informatica, stored procedures, Azure Data Factory) into PySpark and Databricks notebooks.</li>
+            <li>Validated the AI-generated notebooks across all four source platforms to confirm the legacy business logic was preserved before deployment to Databricks and Fabric.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <h3>Generative AI Trainee Engineer · Palle Technologies</h3>
+          <div class="meta">May 2025 – Nov 2025</div>
+          <ul>
+            <li>Designed a Generative AI system that reads company annual reports to support equity investment decisions.</li>
+            <li>Built a RAG pipeline with LangChain, storing financial data as FAISS vector embeddings, and used GPT-4o-mini to turn unstructured PDFs into insights.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <h3>Web Developer Intern · Demy Software Solutions</h3>
+          <div class="meta">Aug 2024 – Apr 2025</div>
+          <ul>
+            <li>Developed and maintained 5+ responsive web modules in HTML, CSS, JavaScript and PHP.</li>
+            <li>Worked in a 6-member Agile team and fixed UI and functional issues tracked in JIRA.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap row">
+      <div class="label">Projects</div>
+      <div>
+        <h2>Selected work</h2>
+        <div class="grid">
+
+          <article class="card">
+            <h3>Semantic Bridge</h3>
+            <div class="stack">Python · SQL · Databricks · LLMs</div>
+            <p>Users describe what they need in plain English. The platform suggests relevant tables, infers how they connect, and builds a bridge linking different IDs for the same entity across SAP, CRM and Databricks. A person reviews and approves every suggestion before it is certified and published.</p>
+          </article>
+
+          <article class="card">
+            <h3>DataVolve</h3>
+            <div class="stack">PySpark · Databricks · Fabric · SSIS · ADF</div>
+            <p>An AI platform that automatically converts legacy ETL workflows from SSIS, Informatica, stored procedures and Azure Data Factory into PySpark notebooks. I validated outputs to confirm the original business logic was preserved before deployment.</p>
+          </article>
+
+          <article class="card">
+            <h3>AI share market analysis</h3>
+            <div class="stack">Python · LangChain · GPT-4o-mini · FAISS</div>
+            <p>A RAG system that answers questions from company annual reports using semantic search over vector embeddings, cutting the manual effort of reading long financial PDFs.</p>
+            <!-- TODO: add your GitHub link: <a class="more" href="https://github.com/YOUR-USERNAME/REPO">View code</a> -->
+          </article>
+
+          <article class="card">
+            <h3>Digital attendance system</h3>
+            <div class="stack">HTML · CSS · JavaScript · PHP · MySQL</div>
+            <p>A full-stack platform that replaced paper attendance for 500+ students, with role-based access for administrators, faculty and students, real-time marking and reporting dashboards.</p>
+            <!-- TODO: add your GitHub link here -->
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap row">
+      <div class="label">Skills</div>
+      <div class="skills">
+        <h2>What I work with</h2>
+        <div><h3>Languages</h3><div class="chips"><span>Python</span><span>SQL</span><span>JavaScript</span><span>PHP</span><span>HTML</span><span>CSS</span></div></div>
+        <div><h3>Generative AI</h3><div class="chips"><span>RAG</span><span>LangChain</span><span>GPT-4o-mini</span><span>FAISS</span><span>Vector embeddings</span><span>Semantic search</span></div></div>
+        <div><h3>Data engineering and cloud</h3><div class="chips"><span>PySpark</span><span>Databricks</span><span>Microsoft Fabric</span><span>Azure Data Factory</span><span>SSIS</span><span>Informatica</span><span>Power BI</span></div></div>
+        <div><h3>Frameworks and databases</h3><div class="chips"><span>Django</span><span>Pandas</span><span>NumPy</span><span>MySQL</span><span>SQL Server</span></div></div>
+        <div><h3>Tools and practice</h3><div class="chips"><span>Git and GitHub</span><span>Postman</span><span>JIRA</span><span>Agile</span><span>RBAC</span><span>Regression testing</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap row">
+      <div class="label">Education</div>
+      <div>
+        <h2>Studies and certificates</h2>
+        <div class="edu">
+          <div><span><b>B.Tech, Computer Science and Engineering</b><br>Audisankara College of Engineering and Technology</span><small>2021 – 2025 · CGPA 9.2</small></div>
+          <div><span><b>Intermediate (MPC)</b><br>Sri Balaji Junior College</span><small>2019 – 2021 · CGPA 9.1</small></div>
+          <div><span><b>SSC</b><br>Z.P.P High School</span><small>2018 – 2019 · CGPA 9.5</small></div>
+        </div>
+        <ul class="certs">
+          <li>Privacy and Security in Online Social Media, NPTEL</li>
+          <li>Software Developer and Product Developer, NSDC</li>
+          <li>Web Developer Intern, CodTech IT Solutions</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap row">
+      <div class="label">Contact</div>
+      <div>
+        <h2>Let's talk</h2>
+        <p>I'm open to backend, data and Generative AI roles. The quickest way to reach me is email.</p>
+        <div class="links">
+          <a class="btn primary" href="mailto:saibhavanipanabaka@gmail.com">saibhavanipanabaka@gmail.com</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/sai-bhavani-panabaka-061771271/">LinkedIn</a>
+          <a class="btn ghost" href="https://github.com/saibhavanipanabaka">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Sai Bhavani Panabaka</div>
+</footer>
+
+</body>
+</html>
